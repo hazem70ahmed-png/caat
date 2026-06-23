@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="موسوعة شاملة عن القطط - تعرف على أنواع القطط والعناية بها">
+    <meta name="keywords" content="القطط, أنواع القطط, العناية بالقطط, سلالات القطط">
+    <title>موسوعة القطط الشاملة - Cat Encyclopedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon"></span>
+                <span class="logo-text">عالم القطط</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link">الرئيسية</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">عن القطط</a></li>
+                <li class="nav-item"><a href="#breeds" class="nav-link">السلالات</a></li>
+                <li class="nav-item"><a href="#food" class="nav-link">التغذية</a></li>
+                <li class="nav-item"><a href="#health" class="nav-link">الصحة</a></li>
+                <li class="nav-item"><a href="#colors" class="nav-link">الألوان</a></li>
+                <li class="nav-item"><a href="#gallery" class="nav-link">المعرض</a></li>
+                <li class="nav-item"><a href="#faq" class="nav-link">الأسئلة الشائعة</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="darkModeToggle" class="dark-mode-toggle" aria-label="تبديل الوضع الليلي">
+                    <span class="toggle-icon">🌙</span>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-background">
+            <img src="pngtree-persian-cat-images-mrcat-image_2567731.jpg" alt="cat hero background" class="hero-bg-image">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">موسوعة القطط الشاملة</h1>
+            <p class="hero-subtitle">استكشف عالم القطط الرائع وتعرف على سلالاتها المختلفة</p>
+            <button class="btn btn-primary btn-lg" onclick="document.getElementById('breeds').scrollIntoView({behavior: 'smooth'})">اكتشف السلالات</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">عن القطط</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=500&h=500&fit=crop" alt="cat about">
+                </div>
+                <div class="about-text">
+                    <h3>ما هي القطط؟</h3>
+                    <p>القطط حيوانات أليفة رقيقة وذكية تنتمي إلى عائلة السنوريات. تتميز بحاستي سمع وبصر حادتين، وتمتلك عضلات قوية تمكنها من القفز والتسلق بمهارة عالية.</p>
+                    
+                    <h3>التاريخ</h3>
+                    <p>تم تدجين القطط لأول مرة في الشرق الأدنى القديم قبل حوالي 10,000 سنة. كانت تعتبر حيوانات مقدسة عند المصريين القدماء، وتظهر في الكثير من الفنون والنقوش الفرعونية.</p>
+                    
+                    <h3>لماذا يحب الناس القطط؟</h3>
+                    <p>يحب الناس القطط لطباعها اللطيفة وحجمها المناسب، بالإضافة إلى استقلاليتها وعدم احتياجها لعناية مستمرة مثل الكلاب. كما أنها حيوانات نظيفة جداً وتقضي ساعات طويلة في تنظيف نفسها.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="container">
+            <div class="search-bar-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="ابحث عن سلالة... (مثل: فارسي، سيامي)"
+                    aria-label="بحث عن سلالات القطط"
+                >
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="sizeFilter">حسب الحجم:</label>
+                    <select id="sizeFilter" class="filter-select">
+                        <option value="">الكل</option>
+                        <option value="small">صغير</option>
+                        <option value="medium">متوسط</option>
+                        <option value="large">كبير</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="priceFilter">حسب السعر:</label>
+                    <select id="priceFilter" class="filter-select">
+                        <option value="">الكل</option>
+                        <option value="budget">اقتصادي</option>
+                        <option value="mid">متوسط</option>
+                        <option value="premium">فاخر</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="personalityFilter">حسب الشخصية:</label>
+                    <select id="personalityFilter" class="filter-select">
+                        <option value="">الكل</option>
+                        <option value="playful">نشيط</option>
+                        <option value="calm">هادئ</option>
+                        <option value="social">اجتماعي</option>
+                        <option value="independent">مستقل</option>
+                    </select>
+                </div>
+
+                <button id="resetFilters" class="btn btn-secondary">إعادة تعيين</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breeds Section -->
+    <section id="breeds" class="breeds">
+        <div class="container">
+            <h2 class="section-title">سلالات القطط</h2>
+            <div class="breeds-grid" id="breedsGrid">
+                <!-- Breed cards will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <h2 class="section-title">إحصائيات عن القطط</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 class="stat-number" data-target="70">0</h3>
+                    <p class="stat-label">سلالة معروفة</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-number" data-target="15">0</h3>
+                    <p class="stat-label">متوسط سنوات العمر</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-number" data-target="500">0</h3>
+                    <p class="stat-label">مليون قطة في العالم</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="stat-number" data-target="230">0</h3>
+                    <p class="stat-label">درجة رؤية ليلية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices Section -->
+    <section id="prices" class="prices">
+        <div class="container">
+            <h2 class="section-title">أسعار السلالات</h2>
+            <div class="price-table-wrapper">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>السلالة</th>
+                            <th>السعر بالدولار الأمريكي</th>
+                            <th>السعر بالجنيه المصري</th>
+                            <th>مستوى الرعاية</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priceTableBody">
+                        <!-- Price rows will be inserted by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="food">
+        <div class="container">
+            <h2 class="section-title">تغذية القطط</h2>
+            
+            <div class="food-grid">
+                <div class="food-card">
+                    <h3>🥫 الطعام الجاف</h3>
+                    <p>الطعام الجاف مهم جداً لصحة أسنان القطة ويساعد على تنظيفها. اختر أطعام عالية الجودة تحتوي على البروتين والفيتامينات الضرورية. الماركات الموصى بها: Royal Canin, Purina Pro Plan, Hill's Science Diet.</p>
+                </div>
+
+                <div class="food-card">
+                    <h3>🥩 الطعام الرطب</h3>
+                    <p>الطعام الرطب يساعد القطة على الترطيب وهو مهم جداً لصحة الكلى والمسالك البولية. يمكن تقديمه مرة واحدة يومياً أو بشكل متناوب مع الطعام الجاف.</p>
+                </div>
+
+                <div class="food-card">
+                    <h3>👶 الطعام حسب العمر</h3>
+                    <p><strong>للقطط الصغيرة (0-1 سنة):</strong> طعام خاص بالقطط الصغيرة يحتوي على سعرات حرارية عالية. <strong>للقطط البالغة (1-7 سنوات):</strong> طعام متوازن. <strong>للقطط المسنة (7+ سنوات):</strong> طعام سهل الهضم بسعرات حرارية أقل.</p>
+                </div>
+
+                <div class="food-card">
+                    <h3>⚠️ الأطعمة الممنوعة</h3>
+                    <p>تجنب: الشوكولاتة، الثوم، البصل، الأفوكادو، العنب، الزبيب، الكافيين، والأطعمة الدهنية. هذه الأطعمة قد تكون سامة أو ضارة جداً للقطط.</p>
+                </div>
+
+                <div class="food-card">
+                    <h3>⏰ جدول التغذية</h3>
+                    <p><strong>القطط الصغيرة:</strong> 3-4 مرات يومياً. <strong>القطط البالغة:</strong> مرتين يومياً. <strong>القطط المسنة:</strong> مرتين أو ثلاث مرات بكميات صغيرة. تأكد من توفر المياه النظيفة دائماً.</p>
+                </div>
+
+                <div class="food-card">
+                    <h3>💧 الماء والترطيب</h3>
+                    <p>القطط لا تشرب كمية كافية من الماء في الطبيعة. وفر لها ماء نظيف وعذب دائماً، واستخدم نافورات ماء خاصة بالقطط لتشجيعها على الشرب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Care Section -->
+    <section id="health" class="health">
+        <div class="container">
+            <h2 class="section-title">الرعاية الصحية للقطط</h2>
+            
+            <div class="health-grid">
+                <div class="health-card">
+                    <h3>💉 التطعيمات</h3>
+                    <ul>
+                        <li><strong>تطعيم FVRCP:</strong> يحمي من الإنفلونزا والفيروسات الأخرى. يعطى في 8 و 12 و 16 أسبوع، ثم سنوياً.</li>
+                        <li><strong>تطعيم داء الكلب:</strong> مهم جداً إذا كانت القطة تخرج خارج المنزل. يعطى في 12-16 أسبوع، ثم سنوياً.</li>
+                        <li><strong>اللقاح الثلاثي:</strong> يحمي من ثلاث أمراض خطيرة.</li>
+                    </ul>
+                </div>
+
+                <div class="health-card">
+                    <h3>✂️ العناية بالفرو والأظافر</h3>
+                    <ul>
+                        <li>قم بتمشيط فرو القطة 3-4 مرات أسبوعياً على الأقل</li>
+                        <li>قص الأظافر كل أسبوعين تقريباً</li>
+                        <li>استحم القطة مرة كل 4-6 أسابيع (معظم القطط تنظف نفسها)</li>
+                        <li>نظف آذان القطة أسبوعياً بقطنة رطبة</li>
+                    </ul>
+                </div>
+
+                <div class="health-card">
+                    <h3>🦠 الأمراض الشائعة</h3>
+                    <ul>
+                        <li><strong>أمراض المسالك البولية:</strong> شائعة جداً، انتبه للعلامات</li>
+                        <li><strong>داء السمنة:</strong> احرص على التمرين والتغذية السليمة</li>
+                        <li><strong>السكري:</strong> أكثر شيوعاً في القطط المسنة</li>
+                        <li><strong>أمراض الكبد والكلى:</strong> تحتاج متابعة مستمرة</li>
+                    </ul>
+                </div>
+
+                <div class="health-card">
+                    <h3>🏥 زيارات الطبيب البيطري</h3>
+                    <ul>
+                        <li>القطط الصغيرة: كل 3-4 أسابيع</li>
+                        <li>القطط البالغة: سنة واحدة على الأقل</li>
+                        <li>القطط المسنة (7+ سنوات): مرتين سنوياً</li>
+                        <li>إذا لاحظت أي تغيير في السلوك أو الصحة، استشر الطبيب فوراً</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cat Colors Section -->
+    <section id="colors" class="colors">
+        <div class="container">
+            <h2 class="section-title">ألوان القطط</h2>
+            <div class="colors-grid">
+                <div class="color-card">
+                    <div class="color-image">
+                        <img src="images (9).jfif" alt="white cat">
+                    </div>
+                    <h3>القطط البيضاء</h3>
+                    <p>القطط البيضاء تتميز بأن لديها جين كبت للون يؤثر على الألوان الأخرى. بعض القطط البيضاء قد تكون صماء، خاصة إذا كانت لها عيون زرقاء.</p>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-image">
+                        <img src="images (10).jfif" alt="black cat">
+                    </div>
+                    <h3>القطط السوداء</h3>
+                    <p>القطط السوداء تتميز بشخصية قوية وذكية جداً. في العديد من الثقافات، تعتبر رموزاً للحظ أو سوء الحظ اعتماداً على المعتقدات المختلفة.</p>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-image">
+                        <img src="images (11).jfif" alt="orange cat">
+                    </div>
+                    <h3>القطط البرتقالية</h3>
+                    <p>القطط البرتقالية (الحمراء) غالباً ما تكون ذكوراً (حوالي 80%). تتميز بشخصية ودية وحنونة وغالباً ما تكون أقل ذكاءً من نظيراتها.</p>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-image">
+                        <img src="images (12).jfif" alt="gray cat">
+                    </div>
+                    <h3>القطط الرمادية</h3>
+                    <p>القطط الرمادية (الزرقاء) تتميز بمظهر أنيق وجميل. السلالات المشهورة بهذا اللون هي Russian Blue و British Shorthair.</p>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-image">
+                        <img src="images (13).jfif" alt="tabby cat">
+                    </div>
+                    <h3>القطط ذات الخطوط</h3>
+                    <p>القطط ذات الخطوط (Tabby) لها أنماط محددة جداً على فروها. هناك عدة أنواع: Mackerel, Classic, Spotted, و Ticked Tabby.</p>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-image">
+                        <img src="images (14).jfif" alt="calico cat">
+                    </div>
+                    <h3>القطط متعددة الألوان</h3>
+                    <p>القطط ذات الألوان المختلطة (Calico, Tortoiseshell) تتميز بأنماط فريدة من نوعها. 99.9% منها إناث بسبب طريقة وراثة الألوان.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">معرض الصور</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="pngtree-persian-cat-images-mrcat-image_2567731.jpg" alt="cat 1" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (1).jfif" alt="cat 2" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (2).jfif" alt="cat 3" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (5).jfif" alt="cat 4" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (6).jfif" alt="cat 5" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (8).jfif" alt="cat 6" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (9).jfif" alt="cat 7" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (10).jfif" alt="cat 8" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="images (11).jfif" alt="cat 9" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كم عدد ساعات نوم القطة يومياً؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>القطط تنام حوالي 12-16 ساعة يومياً، وبعضها قد ينام حتى 20 ساعة! هذا طبيعي جداً وهو يساعد القطة على الحفاظ على طاقتها للصيد.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما هو السن المناسب لتعقيم أو تخصيب القطة؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>الوقت المثالي هو بين 4-6 أشهر من العمر. يمكن إجراؤها أيضاً قبل أو بعد قليلاً. يوصي معظم الأطباء البيطريين بهذا الإجراء للقطط التي لا تنوي تربيتها.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يمكن للقطة أن تشرب حليب البقر؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>معظم القطط البالغة لا تستطيع هضم اللاكتوز، لذا لا يجب إعطاء حليب البقر العادي. ولكن يمكن إعطاء حليب خاص للقطط خالي من اللاكتوز.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>لماذا تفرك القطة رأسها على أشيائك؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>القطة تفرك رأسها لتترك رائحة غدد رائحية صغيرة على الأشياء والناس. هذا يعني أنها تعتبرك جزءاً من عائلتها وتشعر بالأمان والراحة معك.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما سبب الخرخرة عند القطط؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>الخرخرة تشير إلى أن القطة سعيدة وراضية. القطات تخرخر عندما تكون مسترخية وآمنة. كما قد تخرخر عندما تكون تحت الألم كآلية للشفاء!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل القطط تحتاج إلى الحمامات؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>معظم القطط تنظف نفسها تماماً ولا تحتاج إلى حمامات متكررة. استحمام القطة مرة كل 4-6 أسابيع كافٍ. معظم القطط لا تحب الماء!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كيف أتعامل مع سلوك العض واللعب الخشن؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>قدم ألعاباً تفاعلية ومناسبة للقطة لتفريغ طاقتها. إذا عضت أو خدشت، قل "لا" بثبات ولا تلعب معها لفترة. استخدم الألعاب البعيدة عنك مثل خيط اللعب.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يمكن تدريب القطط؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>نعم! القطط يمكن تدريبها باستخدام المكافآت والتعزيز الإيجابي. تقبل بعض القطط التدريب بسهولة أكثر من غيرها. استخدم الحلويات المفضلة لديها كمكافآت.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما هي أفضل ألعاب للقطط؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>القطط تحب ألعاب خيط، الكرات الصغيرة، وألعاب الريش. تحب أيضاً الألعاب التي تحاكي حركة الفريسة. غير الألعاب بانتظام لإبقاء القطة مهتمة.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كم مرة يجب تنظيف صندوق الفضلات؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>يجب تنظيف صندوق الفضلات يومياً على الأقل. نظف الفضلات والبول كل يوم، وغير الرمل بالكامل كل أسبوع. صناديق نظيفة تقلل من مشاكل السلوك.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يجب تركيب ستارة رملية أم مفتوحة؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>الصناديق المفتوحة أفضل عموماً لأن القطة يمكنها الخروج بسهولة. ولكن اختر ما يفضله حيوانك الأليف. بعض القطط تفضل الخصوصية وتحب الصناديق المغطاة.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كيف أعلم إذا كانت قطتي سعيدة؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>القطة السعيدة ترفع ذيلها للأعلى (مع قليل من الانحناء في الأعلى)، تخرخر، وتفرك رأسها عليك. تلعب بنشاط وتأتي إليك للعبة واللعب.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كم عدد القطط الموصى به في بيت واحد؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>من الناحية النظرية، يمكنك الاحتفاظ بقطتين أو أكثر بسهولة. ومع ذلك، تأكد من أن لديك صندوقي فضلات لكل قطة وموارد كافية للجميع.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يجب أن أترك قطتي بمفردها لفترات طويلة؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>القطط يمكنها البقاء وحدها لمدة 24-48 ساعة كحد أقصى. بعدها، ستحتاج إلى شخص ما للتحقق عليها وإطعامها وتنظيف صندوق الفضلات.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ماذا أفعل إذا هربت قطتي؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>ابحث في الأماكن القريبة والمخفية. ضع رمل الفضلات خارج البيت. انشر صور على وسائل التواصل والمنتديات. اتصل بملاجئ الحيوانات المحلية. معظم القطط توجد في غضون كيلومترات قليلة.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كيف أقدم قطة جديدة لقطتي الحالية؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>افصل القطة الجديدة في غرفة منفصلة لمدة أسبوع. دع القطات تشم رائحة بعضها تحت الباب. جرب اللعب معاً تحت الباب. ببطء، اسمح بلقاء مراقب حتى يصبحا مرتاحان.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل القطط تحتاج إلى خيط؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>لا، من الأفضل عدم إعطاء القطة خيطاً فقط للعب. الخيط يمكن أن يسبب انسداد معوي إذا ابتلعته. استخدم ألعاب آمنة مصممة للقطط.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>ما هو المتوقع من نفقات رعاية القطة سنوياً؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>متوسط تكاليف رعاية القطة سنوياً حوالي $800-1500. هذا يشمل الطعام، الرمل، زيارات الطبيب البيطري، والتطعيمات. قد تزيد للقطط المريضة أو المسنة.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يمكن أن تكون القطة ودودة تجاه الكلاب؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>نعم، بالتأكيد! القطات والكلاب يمكنها أن تصبح أصدقاء جيدين، خاصة إذا كبرا معاً. الاقدام تدريجياً والإشراف على التفاعلات الأولية مهم جداً.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كم مرة يجب قص أظافر القطة؟</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>قص أظافر قطتك كل أسبوعين تقريباً. إذا سمعت أظافرها تنقر على الأرضيات الصلبة، فهي طويلة جداً. استخدم قص أظافر حاد وقص فقط الجزء الشفاف الأبيض.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <div class="contact-wrapper">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            required
+                            placeholder="أدخل اسمك الكامل"
+                        >
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            placeholder="أدخل بريدك الإلكتروني"
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف (اختياري)</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="+966 50 123 4567"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">الموضوع</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">اختر موضوع</option>
+                            <option value="general">استفسار عام</option>
+                            <option value="health">استشارة صحة</option>
+                            <option value="breed">معلومات السلالة</option>
+                            <option value="behavior">مشكلة السلوك</option>
+                            <option value="feedback">ملاحظات</option>
+                        </select>
+                        <span class="error-message" id="subjectError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">الرسالة</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="5" 
+                            required
+                            placeholder="اكتب رسالتك هنا..."
+                        ></textarea>
+                        <span class="error-message" id="messageError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input 
+                            type="checkbox" 
+                            id="subscribe" 
+                            name="subscribe"
+                        >
+                        <label for="subscribe" class="checkbox-label">أريد الاشتراك في النشرة البريدية</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg">إرسال الرسالة</button>
+                </form>
+
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h3>📍 العنوان</h3>
+                        <p>القاهرة . مدينةنصر</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>📧 البريد الإلكتروني</h3>
+                        <p>info@HazemAhmed.com</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>📱 الهاتف</h3>
+                        <p>+20 1051 253 242</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>⏰ ساعات العمل</h3>
+                        <p>24/7 للاستفسارات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن الموقع</h3>
+                    <p>موسوعة شاملة وموثوقة عن القطط، تقدم معلومات دقيقة عن السلالات والعناية والصحة والتغذية.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#breeds">السلالات</a></li>
+                        <li><a href="#health">الصحة</a></li>
+                        <li><a href="#faq">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">f</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Instagram">📷</a>
+                        <a href="#" class="social-link" title="YouTube">▶️</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>القانونية</h3>
+                    <ul>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 موسوعة القطط الشاملة. جميع الحقوق محفوظة. | صنع بـ ❤️ لعشاق القطط</p>
+                <p>&copy; BY HAZEM AHMED </p>
+                <p>&copy; hazem70ahmed@gmail.com </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="scroll-to-top" title="العودة للأعلى">⬆️</button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
